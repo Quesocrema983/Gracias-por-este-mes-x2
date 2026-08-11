@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { useGame } from "@/lib/store";
 import { useT } from "@/lib/useT";
+import { withBasePath } from "@/lib/utils";
 import { McButton } from "./McButton";
 import { useSounds } from "@/hooks/useSounds";
 import { AchievementDetailModal } from "./AchievementDetailModal";
@@ -24,23 +25,23 @@ type Logro = {
 //   photos: ["/photos/foto1.png", "/photos/foto2.png"]
 // Las fotos van en la carpeta: public/photos/
 const LOGROS: Logro[] = [
-  { iconType: "heart", nameKey: "logros.l1_name", descKey: "logros.l1_desc", date: "15.07.2025", rarity: "legendary", photos: ["/photos/photo10.png", "/photos/photo37.jpeg", "/photos/photo38.png", "/photos/photo39.jpeg", "/photos/photo40.jpeg", "/photos/photo41.png", "/photos/photo42.png", "/photos/photo43.png", "/photos/photo44.png", "/photos/photo45.png"]},
-  { iconType: "speech", nameKey: "logros.l3_name", descKey: "logros.l3_desc", date: "12.06.2026", rarity: "epic", photos: ["/photos/photo3.png"]},
-  { iconType: "gamepad", nameKey: "logros.l4_name", descKey: "logros.l4_desc", date: "12.06.2026", rarity: "epic", photos: ["/photos/photo27.png", "/photos/photo4.png"]},
-  { iconType: "farm", nameKey: "logros.l2_name", descKey: "logros.l2_desc", date: "16.06.2026", rarity: "legendary", photos: ["/photos/photo47.png", "/photos/photo48.png", "/photos/photo49.png"]},
-  { iconType: "gift", nameKey: "logros.l5_name", descKey: "logros.l5_desc", date: "18.06.2026", rarity: "epic", photos: ["/photos/photo6.jpeg"]},
-  { iconType: "heart", nameKey: "logros.l7_name", descKey: "logros.l7_desc", date: "20.06.2026", rarity: "epic", photos: ["/photos/photo1.jpeg", "/photos/photo7.png", "/photos/photo8.png", "/photos/photo9.png"]},
-  { iconType: "spark", nameKey: "logros.l8_name", descKey: "logros.l8_desc", date: "22.06.2026", rarity: "legendary", photos: ["/photos/photo2.jpeg"]},
-  { iconType: "fire", nameKey: "logros.l9_name", descKey: "logros.l9_desc", date: "26.06.2026", rarity: "epic", photos: ["/photos/photo50.jpeg"]},
-  { iconType: "star", nameKey: "logros.l6_name", descKey: "logros.l6_desc", date: "28.06.2026", rarity: "legendary", photos: ["/photos/photo11.jpeg"]},
-  { iconType: "gamepad", nameKey: "logros.l11_name", descKey: "logros.l11_desc", date: "30.06.2026", rarity: "legendary", photos: ["/photos/photo14.jpeg", "/photos/photo15.jpeg", "/photos/photo23.jpeg"]},
-  { iconType: "gift", nameKey: "logros.l12_name", descKey: "logros.l12_desc", date: "22.06.2026", rarity: "rare", photos:["/photos/photo31.png", "/photos/photo33.png", "/photos/photo32.png"]},
-  { iconType: "spark", nameKey: "logros.l13_name", descKey: "logros.l13_desc", date: "07.07.2026", rarity: "legendary", photos: ["/photos/photo52.png", "/photos/photo53.png"]},
-  { iconType: "spark", nameKey: "logros.l14_name", descKey: "logros.l14_desc", date: "12.07.2026", rarity: "legendary", photos: ["/photos/photo51.jpeg", "/photos/photo19.png"]},
-  { iconType: "spark", nameKey: "logros.l15_name", descKey: "logros.l15_desc", date: "14.07.2026", rarity: "legendary", photos: ["/photos/photo46.png"]},
+  { iconType: "heart", nameKey: "logros.l1_name", descKey: "logros.l1_desc", date: "15.07.2025", rarity: "legendary", photos: [withBasePath("/photos/photo10.png"), withBasePath("/photos/photo37.jpeg"), withBasePath("/photos/photo38.png"), withBasePath("/photos/photo39.jpeg"), withBasePath("/photos/photo40.jpeg"), withBasePath("/photos/photo41.png"), withBasePath("/photos/photo42.png"), withBasePath("/photos/photo43.png"), withBasePath("/photos/photo44.png"), withBasePath("/photos/photo45.png")]},
+  { iconType: "speech", nameKey: "logros.l3_name", descKey: "logros.l3_desc", date: "12.06.2026", rarity: "epic", photos: [withBasePath("/photos/photo3.png")]},
+  { iconType: "gamepad", nameKey: "logros.l4_name", descKey: "logros.l4_desc", date: "12.06.2026", rarity: "epic", photos: [withBasePath("/photos/photo27.png"), withBasePath("/photos/photo4.png")]},
+  { iconType: "farm", nameKey: "logros.l2_name", descKey: "logros.l2_desc", date: "16.06.2026", rarity: "legendary", photos: [withBasePath("/photos/photo47.png"), withBasePath("/photos/photo48.png"), withBasePath("/photos/photo49.png")]},
+  { iconType: "gift", nameKey: "logros.l5_name", descKey: "logros.l5_desc", date: "18.06.2026", rarity: "epic", photos: [withBasePath("/photos/photo6.jpeg")]},
+  { iconType: "heart", nameKey: "logros.l7_name", descKey: "logros.l7_desc", date: "20.06.2026", rarity: "epic", photos: [withBasePath("/photos/photo1.jpeg"), withBasePath("/photos/photo7.png"), withBasePath("/photos/photo8.png"), withBasePath("/photos/photo9.png")]},
+  { iconType: "spark", nameKey: "logros.l8_name", descKey: "logros.l8_desc", date: "22.06.2026", rarity: "legendary", photos: [withBasePath("/photos/photo2.jpeg")]},
+  { iconType: "fire", nameKey: "logros.l9_name", descKey: "logros.l9_desc", date: "26.06.2026", rarity: "epic", photos: [withBasePath("/photos/photo50.jpeg")]},
+  { iconType: "star", nameKey: "logros.l6_name", descKey: "logros.l6_desc", date: "28.06.2026", rarity: "legendary", photos: [withBasePath("/photos/photo11.jpeg")]},
+  { iconType: "gamepad", nameKey: "logros.l11_name", descKey: "logros.l11_desc", date: "30.06.2026", rarity: "legendary", photos: [withBasePath("/photos/photo14.jpeg"), withBasePath("/photos/photo15.jpeg"), withBasePath("/photos/photo23.jpeg")]},
+  { iconType: "gift", nameKey: "logros.l12_name", descKey: "logros.l12_desc", date: "22.06.2026", rarity: "rare", photos:[withBasePath("/photos/photo31.png"), withBasePath("/photos/photo33.png"), withBasePath("/photos/photo32.png")]},
+  { iconType: "spark", nameKey: "logros.l13_name", descKey: "logros.l13_desc", date: "07.07.2026", rarity: "legendary", photos: [withBasePath("/photos/photo52.png"), withBasePath("/photos/photo53.png")]},
+  { iconType: "spark", nameKey: "logros.l14_name", descKey: "logros.l14_desc", date: "12.07.2026", rarity: "legendary", photos: [withBasePath("/photos/photo51.jpeg"), withBasePath("/photos/photo19.png")]},
+  { iconType: "spark", nameKey: "logros.l15_name", descKey: "logros.l15_desc", date: "14.07.2026", rarity: "legendary", photos: [withBasePath("/photos/photo46.png")]},
   { iconType: "spark", nameKey: "logros.l16_name", descKey: "logros.l16_desc", date: "16.07.2026", rarity: "legendary" },
-  { iconType: "spark", nameKey: "logros.l17_name", descKey: "logros.l17_desc", date: "21.07.2026", rarity: "legendary", photos: ["/photos/photo21.jpeg", "/photos/photo22.jpeg", "/photos/photo24.jpeg"]},
-  { iconType: "spark", nameKey: "logros.l18_name", descKey: "logros.l18_desc", date: "27.07.2026", rarity: "legendary", photos: ["/photos/photo25.png", "/photos/photo26.png", "/photos/photo29.png"]},
+  { iconType: "spark", nameKey: "logros.l17_name", descKey: "logros.l17_desc", date: "21.07.2026", rarity: "legendary", photos: [withBasePath("/photos/photo21.jpeg"), withBasePath("/photos/photo22.jpeg"), withBasePath("/photos/photo24.jpeg")]},
+  { iconType: "spark", nameKey: "logros.l18_name", descKey: "logros.l18_desc", date: "27.07.2026", rarity: "legendary", photos: [withBasePath("/photos/photo25.png"), withBasePath("/photos/photo26.png"), withBasePath("/photos/photo29.png")]},
   { iconType: "infinity", nameKey: "logros.l10_name", descKey: "logros.l10_desc", date: "\u221e", rarity: "legendary" },
 ];
 
