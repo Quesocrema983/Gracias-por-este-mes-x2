@@ -79,7 +79,7 @@ export function MainMenu() {
     { key: "stats", label: t("menu.stats"), run: () => go("stats") },
     { key: "calendar", label: t("menu.calendar"), run: () => go("calendar") },
     { key: "credits", label: t("menu.credits"), run: () => go("credits") },
-    { key: "voice", label: "🎤 Mensaje de voz", run: () => setShowVoiceMessage(true) },
+    { key: "voice", label: "Mensaje de voz", run: () => setShowVoiceMessage(true) },
     { key: "quit", label: t("menu.quit"), danger: true, run: () => { play("back"); go("death"); } },
   ], [t, go, play]);
 

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
+import { PixelIcon } from './PixelIcon';
 
 interface VoiceMessageModalProps {
   isOpen: boolean;
@@ -33,7 +34,7 @@ export function VoiceMessageModal({
 
   const getMessage = () => {
     if (messageType === 'menu') {
-      return 'Un mensaje especial para ti... 💚';
+      return 'Un mensaje especial para ti...';
     }
     return 'Felicidades, llegaste al final de la carta. Aquí hay un mensaje especial para ti...';
   };
@@ -88,13 +89,15 @@ export function VoiceMessageModal({
                 onClick={handleConfirm}
                 className="mc-btn w-full"
               >
-                {messageType === 'letter' ? 'Escuchar mensaje' : 'Escuchar'}
+                Escuchar mensaje
               </button>
             </>
           ) : (
             <>
               <div className="text-center mb-8">
-                <div className="text-5xl mb-4">🎵</div>
+                <div className="mb-4 flex justify-center">
+                  <PixelIcon type="music" size={4} />
+                </div>
                 <p
                   className="text-sm leading-relaxed"
                   style={{ color: '#d8b890' }}
@@ -116,10 +119,11 @@ export function VoiceMessageModal({
               <div className="flex gap-3 justify-center">
                 <button
                   onClick={handlePlay}
-                  className="mc-btn mc-btn-sm"
-                  style={{ minWidth: '120px' }}
+                  className="mc-btn mc-btn-sm flex items-center gap-2"
+                  style={{ minWidth: '120px', justifyContent: 'center' }}
                 >
-                  {isPlaying ? '⏸ Pausar' : '▶ Reproducir'}
+                  <PixelIcon type={isPlaying ? "pause" : "play"} size={2} />
+                  <span>{isPlaying ? 'Pausar' : 'Reproducir'}</span>
                 </button>
                 <button
                   onClick={onClose}
@@ -134,10 +138,11 @@ export function VoiceMessageModal({
                 style={{ borderColor: '#3a3a3a' }}
               >
                 <p
-                  className="text-xs text-center"
+                  className="text-xs text-center flex items-center justify-center gap-1"
                   style={{ color: '#888' }}
                 >
-                  {isPlaying ? '🔴 Reproduciendo...' : 'Listo para escuchar'}
+                  {isPlaying && <span style={{ display: 'inline-block', width: '4px', height: '4px', background: '#ff5555', borderRadius: '50%' }}></span>}
+                  {isPlaying ? 'Reproduciendo...' : 'Listo para escuchar'}
                 </p>
               </div>
             </>

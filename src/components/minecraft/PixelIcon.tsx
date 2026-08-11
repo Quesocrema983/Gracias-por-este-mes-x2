@@ -7,26 +7,30 @@
  */
 
 type IconType =
-  | "note"      // 📝 recuerdos
-  | "trophy"    // 🏆 logros
-  | "book"      // 📖 carta
-  | "heart"     // ❤️ amor
-  | "flower"    // 🌸 primer encuentro
-  | "speech"    // 💬 primeras palabras
-  | "gamepad"   // 🎮 gaming
-  | "gift"      // 🎁 mesiversario
-  | "farm"      // 🌾 granja
-  | "star"      // ⭐ favoritos
-  | "calendar"  // 📅 calendario
-  | "globe"     // 🌐 idiomas
-  | "spark"     // ✨ sparkle
-  | "infinity"  // ∞ infinito
-  | "moon"      // 🌙 noche
-  | "fire"      // 🔥 fuego
-  | "leaf"      // 🌱 crecimiento
-  | "pin"       // 📍 ubicación
+  | "note"      // recuerdos
+  | "trophy"    // logros
+  | "book"      // carta
+  | "heart"     // amor
+  | "flower"    // primer encuentro
+  | "speech"    // primeras palabras
+  | "gamepad"   // gaming
+  | "gift"      // mesiversario
+  | "farm"      // granja
+  | "star"      // favoritos
+  | "calendar"  // calendario
+  | "globe"     // idiomas
+  | "spark"     // sparkle
+  | "infinity"  // infinito
+  | "moon"      // noche
+  | "fire"      // fuego
+  | "leaf"      // crecimiento
+  | "pin"       // ubicación
   | "clock"     // tiempo
-  | "pen";      // escribir
+  | "pen"       // escribir
+  | "music"     // música
+  | "play"      // play
+  | "pause"     // pausa
+  | "speaker";  // sonido
 
 // Definición de cada icono como un grid de píxeles.
 // Cada string es una fila. Caracteres: 'X' = pixel activo, ' ' = vacío.
@@ -290,6 +294,58 @@ const ICONS: Record<IconType, { grid: string[]; color: string }> = {
       "..XX....",
       ".XX.....",
       "X.......",
+    ],
+  },
+  music: {
+    color: "#ffaa00",
+    grid: [
+      "..X.X..",
+      "..XXX..",
+      "..X.X..",
+      "..X.X..",
+      ".X....X",
+      "X.....X",
+      "X.....X",
+      ".XXXXX.",
+    ],
+  },
+  play: {
+    color: "#55ff55",
+    grid: [
+      "X......",
+      "XX.....",
+      "XXX....",
+      "XXXX...",
+      "XXXXX..",
+      "XXX....",
+      "XX.....",
+      "X......",
+    ],
+  },
+  pause: {
+    color: "#55ff55",
+    grid: [
+      "XX.XX..",
+      "XX.XX..",
+      "XX.XX..",
+      "XX.XX..",
+      "XX.XX..",
+      "XX.XX..",
+      "XX.XX..",
+      "XX.XX..",
+    ],
+  },
+  speaker: {
+    color: "#ffaa00",
+    grid: [
+      "..XX...",
+      ".X.XX..",
+      "X...X..",
+      "X...XX.",
+      "X...XX.",
+      "X...X..",
+      ".X.XX..",
+      "..XX...",
     ],
   },
 };

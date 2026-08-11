@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useGame } from '@/lib/store';
+import { PixelIcon } from './PixelIcon';
 
 const MUSIC_TRACKS = [
   '/music/C418 - Minecraft .mp3',
@@ -82,31 +83,36 @@ export function MusicPlayer() {
           backdropFilter: 'blur(4px)',
         }}
       >
-        <div className="mb-3 text-center">
+        {/* Title with Icon */}
+        <div className="mb-3 text-center flex items-center justify-center gap-2">
+          <PixelIcon type="music" size={2} />
           <p
             className="text-xs font-bold uppercase tracking-wider"
-            style={{ color: '#ffaa00', textShadow: '1px 1px 0 #000' }}
+            style={{ color: '#ffaa00', textShadow: '1px 1px 0 #000', margin: 0 }}
           >
-            Minecraft Music
-          </p>
-          <p
-            className="text-xs mt-1 truncate"
-            style={{ color: '#aaaaaa' }}
-          >
-            {getTrackName()}
+            Música
           </p>
         </div>
+        <p
+          className="text-xs mt-1 truncate text-center"
+          style={{ color: '#aaaaaa' }}
+        >
+          {getTrackName()}
+        </p>
 
+        {/* Play Button */}
         <button
           onClick={togglePlay}
-          className="mc-btn w-full mb-3"
-          style={{ fontSize: '16px' }}
+          className="mc-btn w-full mb-3 flex items-center justify-center gap-2"
+          style={{ fontSize: '14px' }}
         >
-          {isPlaying ? '⏸ Pausa' : '▶ Música'}
+          <PixelIcon type={isPlaying ? "pause" : "play"} size={2} />
+          <span>{isPlaying ? 'Pausa' : 'Música'}</span>
         </button>
 
+        {/* Volume Slider */}
         <div className="flex items-center gap-2">
-          <span style={{ color: '#888', fontSize: '12px' }}>🔊</span>
+          <PixelIcon type="speaker" size={2} />
           <input
             type="range"
             min="0"
@@ -128,14 +134,17 @@ export function MusicPlayer() {
           </span>
         </div>
 
+        {/* Status */}
         <p
-          className="text-xs text-center mt-3 pt-2"
+          className="text-xs text-center mt-3 pt-2 flex items-center justify-center gap-1"
           style={{
             color: isPlaying ? '#55ff55' : '#ff5555',
             borderTop: '1px solid #3a3a3a',
+            margin: 0,
           }}
         >
-          {isPlaying ? '🟢 En reproducción' : '⚫ Pausada'}
+          {isPlaying && <span style={{ display: 'inline-block', width: '3px', height: '3px', background: '#55ff55', borderRadius: '50%' }}></span>}
+          {isPlaying ? 'En reproducción' : 'Pausada'}
         </p>
       </div>
     </>

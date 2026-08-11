@@ -173,7 +173,7 @@ export function Carta() {
                     onClick={() => setShowVoiceMessage(true)}
                     style={{ minWidth: "220px" }}
                   >
-                    🎤 Escuchar mensaje
+                    Escuchar mensaje
                   </McButton>
                 </div>
               </div>
