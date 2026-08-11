@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { useGame } from '@/lib/store';
 import { type Lang } from '@/lib/i18n/translations';
+import { withBasePath } from '@/lib/utils';
 import { PixelIcon } from './PixelIcon';
 
 interface VoiceMessageModalProps {
@@ -88,9 +89,9 @@ export function VoiceMessageModal({
 
   const getAudioFile = () => {
     if (messageType === 'menu') {
-      return '/music/grabaciones/Grabación2.wav';
+      return withBasePath('/music/grabaciones/Grabación2.wav');
     }
-    return '/music/grabaciones/Grabación1.wav';
+    return withBasePath('/music/grabaciones/Grabación1.wav');
   };
 
   const getTitle = () => text.title;
