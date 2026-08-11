@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const repoName = process.env.GITHUB_REPOSITORY?.split("/")?.[1] ?? "";
-const basePath = process.env.BASE_PATH || (repoName ? `/${repoName}` : "");
+const basePath = process.env.BASE_PATH || process.env.NEXT_PUBLIC_BASE_PATH || (repoName ? `/${repoName}` : "");
 
 const nextConfig: NextConfig = {
   output: "export",
