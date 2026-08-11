@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useGame } from "@/lib/store";
 import { useT } from "@/lib/useT";
+import { withBasePath } from "@/lib/utils";
 import { McButton } from "./McButton";
 import { useSounds } from "@/hooks/useSounds";
 import { PixelIcon } from "./PixelIcon";
@@ -26,13 +27,13 @@ type Photo = {
 // Pon las imágenes en //photos/ y añade las rutas aquí.
 // Ejemplo: "/photos/screenshot1.png"
 const PHOTOS: Photo[] = [
-  { src: "/photos/photo12.jpeg", date: "29.06.2026"},
-  { src: "/photos/photo13.jpeg", date: "29.06.2026"},
-  { src: "/photos/photo16.jpeg", date: "30.06.2026"},
-  { src: "/photos/photo17.jpeg", date: "01.07.2026"},
-  { src: "/photos/photo30.jpeg", date: "08.08.2026"},
-  { src: "/photos/photo36.jpeg", date: "09.08.2026"},
-  { src: "/photos/photo50.jpeg", date: "26.06.2026"},
+  { src: withBasePath("/photos/photo12.jpeg"), date: "29.06.2026"},
+  { src: withBasePath("/photos/photo13.jpeg"), date: "29.06.2026"},
+  { src: withBasePath("/photos/photo16.jpeg"), date: "30.06.2026"},
+  { src: withBasePath("/photos/photo17.jpeg"), date: "01.07.2026"},
+  { src: withBasePath("/photos/photo30.jpeg"), date: "08.08.2026"},
+  { src: withBasePath("/photos/photo36.jpeg"), date: "09.08.2026"},
+  { src: withBasePath("/photos/photo50.jpeg"), date: "26.06.2026"},
 ];
 
 export function Multiplayer() {
