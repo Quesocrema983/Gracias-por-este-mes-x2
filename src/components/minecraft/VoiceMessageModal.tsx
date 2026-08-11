@@ -108,6 +108,7 @@ export function VoiceMessageModal({
               {/* Audio Player */}
               <audio
                 ref={audioRef}
+                src={getAudioFile()}
                 onEnded={handleAudioEnd}
                 className="hidden"
               />
