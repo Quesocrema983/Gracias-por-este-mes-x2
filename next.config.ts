@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
 
+const repoName = process.env.GITHUB_REPOSITORY?.split("/")?.[1] ?? "";
+const basePath = process.env.BASE_PATH || (repoName ? `/${repoName}` : "");
+
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: process.env.BASE_PATH || "",
+  trailingSlash: true,
+  basePath,
+  assetPrefix: basePath || undefined,
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,
