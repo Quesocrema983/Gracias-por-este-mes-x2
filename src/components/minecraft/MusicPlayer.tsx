@@ -2,13 +2,14 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useGame } from '@/lib/store';
+import { withBasePath } from '@/lib/utils';
 import { PixelIcon } from './PixelIcon';
 
 const MUSIC_TRACKS = [
-  '/music/C418 - Minecraft .mp3',
-  '/music/C418 - Living Mice .mp3',
-  '/music/C418 - Subwoofer Lullaby.mp3',
-  '/music/dry hands.mp3',
+  withBasePath('/music/C418 - Minecraft .mp3'),
+  withBasePath('/music/C418 - Living Mice .mp3'),
+  withBasePath('/music/C418 - Subwoofer Lullaby.mp3'),
+  withBasePath('/music/dry hands.mp3'),
 ];
 
 export function MusicPlayer() {
@@ -150,3 +151,4 @@ export function MusicPlayer() {
     </>
   );
 }
+
