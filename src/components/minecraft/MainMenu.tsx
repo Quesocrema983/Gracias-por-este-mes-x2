@@ -1,4 +1,4 @@
-  const buttonsRef = useRef<HTMLDivElement | null>(null);"use client";
+"use client";
 
 import { useMemo, useState, useRef, useEffect, useCallback } from "react";
 import { useGame } from "@/lib/store";
@@ -38,7 +38,7 @@ export function MainMenu() {
   const [showHint, setShowHint] = useState(false);
   const [focusIdx, setFocusIdx] = useState(0);
   const [showVoiceMessage, setShowVoiceMessage] = useState(false);
-  const [hasViewedAll, setHasViewedAll] = useState(false);
+  const buttonsRef = useRef<HTMLDivElement | null>(null);
 
   // Toast de bienvenida la primera vez que se entra al menú
   useEffect(() => {
@@ -185,7 +185,6 @@ export function MainMenu() {
       <VoiceMessageModal
         isOpen={showVoiceMessage}
         messageType="menu"
-        hasViewedEverything={hasViewedAll}
         onClose={() => setShowVoiceMessage(false)}
       />
     </div>

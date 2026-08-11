@@ -103,9 +103,9 @@ export function Carta() {
     const pct = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0;
     setScrollProgress(pct);
 
-    // Show voice message when reaching 95% of letter
-    if (pct >= 95 && !showVoiceMessage) {
-      setTimeout(() => setShowVoiceMessage(true), 1000);
+    // Show voice message when reaching 100% of letter (at the very end)
+    if (pct >= 100 && !showVoiceMessage) {
+      setTimeout(() => setShowVoiceMessage(true), 500);
     }
   };
 

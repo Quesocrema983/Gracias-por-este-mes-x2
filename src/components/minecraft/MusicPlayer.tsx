@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { useGame } from '@/lib/store';
 
 const MUSIC_TRACKS = [
   '/music/C418 - Minecraft .mp3',
@@ -10,6 +11,11 @@ const MUSIC_TRACKS = [
 ];
 
 export function MusicPlayer() {
+  const screen = useGame((s) => s.screen);
+  
+  // Only show music on exploration screens, not on menu/carta/death/secret
+  const shouldShowMusic = !['splash', 'menu', 'carta', 'death', 'secret'].includes(screen);
+  
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [volume, setVolume] = useState(0.3);
@@ -20,7 +26,6 @@ export function MusicPlayer() {
     if (!audio) return;
 
     const handleEnded = () => {
-      // Play next track
       const nextIndex = (currentTrackIndex + 1) % MUSIC_TRACKS.length;
       setCurrentTrackIndex(nextIndex);
       audio.src = MUSIC_TRACKS[nextIndex];
@@ -62,6 +67,8 @@ export function MusicPlayer() {
       ?.replace('.wav', '');
   };
 
+  if (!shouldShowMusic) return null;
+
   return (
     <>
       <audio ref={audioRef} crossOrigin="anonymous" />
@@ -75,7 +82,6 @@ export function MusicPlayer() {
           backdropFilter: 'blur(4px)',
         }}
       >
-        {/* Title */}
         <div className="mb-3 text-center">
           <p
             className="text-xs font-bold uppercase tracking-wider"
@@ -91,7 +97,6 @@ export function MusicPlayer() {
           </p>
         </div>
 
-        {/* Play Button */}
         <button
           onClick={togglePlay}
           className="mc-btn w-full mb-3"
@@ -100,7 +105,6 @@ export function MusicPlayer() {
           {isPlaying ? '⏸ Pausa' : '▶ Música'}
         </button>
 
-        {/* Volume Slider */}
         <div className="flex items-center gap-2">
           <span style={{ color: '#888', fontSize: '12px' }}>🔊</span>
           <input
@@ -124,7 +128,6 @@ export function MusicPlayer() {
           </span>
         </div>
 
-        {/* Status */}
         <p
           className="text-xs text-center mt-3 pt-2"
           style={{

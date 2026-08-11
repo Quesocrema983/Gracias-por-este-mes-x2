@@ -6,14 +6,12 @@ interface VoiceMessageModalProps {
   isOpen: boolean;
   onClose: () => void;
   messageType: 'menu' | 'letter';
-  hasViewedEverything?: boolean;
 }
 
 export function VoiceMessageModal({
   isOpen,
   onClose,
   messageType,
-  hasViewedEverything = false,
 }: VoiceMessageModalProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasConfirmed, setHasConfirmed] = useState(false);
@@ -35,15 +33,12 @@ export function VoiceMessageModal({
 
   const getMessage = () => {
     if (messageType === 'menu') {
-      return hasViewedEverything
-        ? '¿Ya miraste todo el regalo? Si es así, puedes escuchar el mensaje de voz...'
-        : '⚠️ Debes explorar TODO el regalo primero (carta, logros, recuerdos, multijugador) antes de escuchar este mensaje especial.';
+      return 'Un mensaje especial para ti... 💚';
     }
     return 'Felicidades, llegaste al final de la carta. Aquí hay un mensaje especial para ti...';
   };
 
   const handleConfirm = () => {
-    if (messageType === 'menu' && !hasViewedEverything) return;
     setHasConfirmed(true);
   };
 
@@ -89,26 +84,12 @@ export function VoiceMessageModal({
                 </p>
               </div>
 
-              {messageType === 'letter' ? (
-                <button
-                  onClick={handleConfirm}
-                  className="mc-btn w-full"
-                >
-                  Escuchar mensaje
-                </button>
-              ) : (
-                <button
-                  onClick={handleConfirm}
-                  disabled={!hasViewedEverything}
-                  className="mc-btn w-full"
-                  style={{
-                    opacity: hasViewedEverything ? 1 : 0.5,
-                    cursor: hasViewedEverything ? 'pointer' : 'not-allowed',
-                  }}
-                >
-                  {hasViewedEverything ? 'Confirmar' : 'Debes explorar todo primero'}
-                </button>
-              )}
+              <button
+                onClick={handleConfirm}
+                className="mc-btn w-full"
+              >
+                {messageType === 'letter' ? 'Escuchar mensaje' : 'Escuchar'}
+              </button>
             </>
           ) : (
             <>
