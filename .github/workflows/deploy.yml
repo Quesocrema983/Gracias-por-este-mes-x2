@@ -28,12 +28,14 @@ jobs:
         run: npm install
 
       - name: Build app
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
         run: npm run build
 
       - name: Upload static export
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .next
+          path: out
 
   deploy:
     needs: build
