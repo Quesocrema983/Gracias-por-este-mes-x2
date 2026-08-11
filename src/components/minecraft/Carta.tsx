@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useRef } from "react";
 import { useGame } from "@/lib/store";
 import { useT } from "@/lib/useT";
 import { McButton } from "./McButton";
@@ -51,7 +51,7 @@ y ya que estamos en el subtema "ganas", no queria sacar tema sexual aqui pero es
 
 si en algun momento llega a incomodarte, parare y no lo volvere a hacer, tambien quiero que sepas que nunca te voy a obligar a hacer algo que no quieras si no quieres no se hace y listo, si necesitas tiempo, se espera, y si quieres se hace, asi de facil es.
 
-me tomo esto muy en serio porque no quiero ser como tus exs, y faltarte al respeto y no respetar tu cuerpo, quiero que te sientas comoda con cada cosa que haga o diga, es eso nada mas.
+me tomo esto muy en serio porque no quiero ser como tus exs, y faltarte al respeto y no respetar tu cuerpo, quiero que te sientas comoda con cada cosa que hago o diga, es eso nada mas.
 
 Lo que voy a decir va a sonar raro pero a veces, entro en conciencia y me pregunto como llegamos aqui? como es que tengo novia, como es que tengo a la mejor novia del mundo? como es que yo merezco todo esto? como es que yo la merezco??
 
@@ -102,11 +102,6 @@ export function Carta() {
     const max = el.scrollHeight - el.clientHeight;
     const pct = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0;
     setScrollProgress(pct);
-
-    // Show voice message when reaching 100% of letter (at the very end)
-    if (pct >= 100 && !showVoiceMessage) {
-      setTimeout(() => setShowVoiceMessage(true), 500);
-    }
   };
 
   return (
@@ -163,6 +158,23 @@ export function Carta() {
                       {line}
                     </p>
                   ))}
+                </div>
+
+                {/* Voice Message Button at Bottom */}
+                <div
+                  style={{
+                    padding: "20px",
+                    textAlign: "center",
+                    borderTop: "2px solid #2a1408",
+                    marginTop: "20px",
+                  }}
+                >
+                  <McButton
+                    onClick={() => setShowVoiceMessage(true)}
+                    style={{ minWidth: "220px" }}
+                  >
+                    🎤 Escuchar mensaje
+                  </McButton>
                 </div>
               </div>
             </div>
